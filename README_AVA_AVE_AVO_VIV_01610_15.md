@@ -28,3 +28,14 @@ The focused tests cover trace preservation, Hermiticity, positivity for the test
 ## AVA 01610-15 audit and execution evidence
 
 The repository-wide execution status, known workflow outcomes, explicit limitations, and next audit steps are tracked in [the dated audit report](docs/AVA_01610_15_AUDIT_EXECUTION_2026-10-17.md). Treat that report as a bounded snapshot, not as proof that every file or every workflow has passed. Laptop execution must be confirmed from evidence produced on the actual Windows machine.
+
+## AVA integration self-test
+
+The separate local integration self-test checks the supplied AVA matrix-vector result and G15 matrix identity, compares the AVE SHA-256 chain to the fixed reference digest, and checks an AES-256-GCM round trip and altered-tag rejection. A reference mismatch stops the test before encryption. It does not modify evidence, access the network, or validate the wider AVA system.
+
+Install the project's `cryptography` dependency if needed, then run:
+
+    python experiments/ava_integration_selftest.py
+    python -m unittest discover -s tests -p 'test_ava_integration_selftest.py' -v
+
+On Windows, `py -3` can be used in place of `python`. The nonce, ciphertext, and tag differ on each run; the random key is ephemeral and is not printed or saved, so the displayed ciphertext is not intended for later decryption. The fixed digest establishes equality with the documented test vector, not authorship, safety, or authenticity.
