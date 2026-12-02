@@ -135,11 +135,7 @@ def compartment_voltage_derivative(
     if capacitance <= 0:
         raise ValueError("capacitance must be positive")
 
-    return (
-        applied_current
-        + sum(axial_currents)
-        - sum(ionic_currents)
-    ) / capacitance
+    return (applied_current + sum(axial_currents) - sum(ionic_currents)) / capacitance
 
 
 def euler_voltage_step(

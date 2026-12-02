@@ -86,9 +86,7 @@ class ISCClient:
             or ``payload`` is not valid JSON / not a JSON object.
         """
         if self.read_only:
-            raise ValidationError(
-                "Cannot execute workflow: tenant is in read-only mode"
-            )
+            raise ValidationError("Cannot execute workflow: tenant is in read-only mode")
 
         if not workflow_id or not workflow_id.strip():
             raise ValidationError("workflow_id cannot be empty")
@@ -119,8 +117,7 @@ class ISCClient:
 
         if not isinstance(data, dict):
             raise ValidationError(
-                "Payload must be a JSON object ({…}), "
-                f"got {type(data).__name__}"
+                "Payload must be a JSON object ({…}), " f"got {type(data).__name__}"
             )
 
         return data

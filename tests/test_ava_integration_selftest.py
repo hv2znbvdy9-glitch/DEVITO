@@ -41,9 +41,7 @@ class AvaIntegrationSelftestTests(unittest.TestCase):
     def test_crypto_rejects_an_implementation_that_accepts_altered_tags(self):
         aes = Mock()
         aes.encrypt.return_value = b"ciphertext" + bytes(16)
-        aes.decrypt.return_value = (
-            b'{"AVA":[[199],[435]],"Q":[[53,74],[111,164]]}'
-        )
+        aes.decrypt.return_value = b'{"AVA":[[199],[435]],"Q":[[53,74],[111,164]]}'
         with patch.object(selftest, "AESGCM", return_value=aes):
             with self.assertRaisesRegex(ValueError, "accepted an altered tag"):
                 selftest.run_selftest()

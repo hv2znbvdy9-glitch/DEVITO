@@ -11,12 +11,14 @@ def test_module_is_importable():
 def test_main_clean_shutdown_exits_zero():
     """A proper shutdown sequence should not trigger restarts."""
 
-    msgs = _build_lsp_bytes([
-        _make_request("initialize", 1, {"capabilities": {}}),
-        _make_notification("initialized"),
-        _make_request("shutdown", 2),
-        _make_notification("exit"),
-    ])
+    msgs = _build_lsp_bytes(
+        [
+            _make_request("initialize", 1, {"capabilities": {}}),
+            _make_notification("initialized"),
+            _make_request("shutdown", 2),
+            _make_notification("exit"),
+        ]
+    )
 
     result = subprocess.run(
         [sys.executable, "-m", "ava.lsp"],
@@ -26,8 +28,7 @@ def test_main_clean_shutdown_exits_zero():
     )
 
     assert result.returncode == 0, (
-        f"Expected exit 0, got {result.returncode}\n"
-        f"stderr: {result.stderr.decode()}"
+        f"Expected exit 0, got {result.returncode}\n" f"stderr: {result.stderr.decode()}"
     )
 
 

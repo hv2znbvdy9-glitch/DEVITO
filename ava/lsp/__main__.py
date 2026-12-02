@@ -38,10 +38,10 @@ def main() -> None:
 
         text = msg.decode("utf-8", errors="ignore")
 
-        if "\"method\": \"shutdown\"" in text:
+        if '"method": "shutdown"' in text:
             shutdown_requested = True
 
-        if "\"method\": \"exit\"" in text:
+        if '"method": "exit"' in text:
             sys.exit(0 if shutdown_requested else 1)
 
 

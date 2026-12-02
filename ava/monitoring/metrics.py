@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
+import asyncio
 import time
 from contextlib import contextmanager
-from typing import Callable, Dict, Any, List
-import asyncio
+from typing import Any, Callable, Dict, List
 
 
 class PerformanceMonitor:

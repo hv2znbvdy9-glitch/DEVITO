@@ -4,12 +4,13 @@ AVA acceptance-policy guard.
 The guard is deterministic and auditable. It does not execute actions;
 it only classifies an action request.
 """
+
 from __future__ import annotations
 
-from dataclasses import dataclass, field
-from datetime import datetime, timezone
 import json
 import re
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from typing import Any, Iterable, Mapping
 
 
@@ -124,8 +125,7 @@ class AVAGuardPolicy:
                 action=action,
                 reason=(
                     "Abgelehnt: Schutzregeln haben Vorrang vor der Grundfreigabe. "
-                    "Ausgelöste Regeln: "
-                    + ", ".join(hit.rule_id for hit in hits)
+                    "Ausgelöste Regeln: " + ", ".join(hit.rule_id for hit in hits)
                 ),
                 triggered_rules=tuple(hits),
                 accepted_rules=tuple(accepted),
