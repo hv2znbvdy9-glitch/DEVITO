@@ -1,7 +1,7 @@
 """Core utilities for AVA."""
 
-from dataclasses import dataclass
 import re
+from dataclasses import dataclass
 from typing import Any, Callable, Optional, TypeVar
 
 T = TypeVar("T")
@@ -63,9 +63,7 @@ def validate_not_empty(value: Any, name: str = "value") -> Any:
 def validate_type(value: Any, expected_type: type, name: str = "value") -> Any:
     """Validate that value is of expected type."""
     if not isinstance(value, expected_type):
-        raise TypeError(
-            f"{name} must be {expected_type.__name__}, got {type(value).__name__}"
-        )
+        raise TypeError(f"{name} must be {expected_type.__name__}, got {type(value).__name__}")
     return value
 
 
@@ -202,9 +200,7 @@ def evaluate_ava_action(action: str) -> ActionPolicyDecision:
         return ActionPolicyDecision(
             allowed=False,
             rule="energy_drain_protection",
-            reason=(
-                "Aktion abgelehnt: Schutzregel 'Energieentzug' wurde ausgelöst."
-            ),
+            reason=("Aktion abgelehnt: Schutzregel 'Energieentzug' wurde ausgelöst."),
         )
 
     if has_energy and _contains_marker(

@@ -1,6 +1,7 @@
 """Tests for the core engine."""
 
 import pytest
+
 from ava.core.engine import Engine
 from ava.utils.exceptions import ValidationError
 

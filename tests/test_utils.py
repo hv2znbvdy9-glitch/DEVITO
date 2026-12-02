@@ -1,6 +1,7 @@
 """Tests for utilities and validators."""
 
 import pytest
+
 from ava.utils.validators import (
     evaluate_ava_action,
     safe_call,

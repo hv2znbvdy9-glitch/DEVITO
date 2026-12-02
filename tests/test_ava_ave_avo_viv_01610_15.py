@@ -1,4 +1,5 @@
 """Regression tests for AVA/AVE/AVO/VIV 01610-15 Lindblad simulation."""
+
 from __future__ import annotations
 
 import math
@@ -30,27 +31,21 @@ class LindbladQubitTests(unittest.TestCase):
         gamma = 0.8
         duration = 1.0
         dt = 0.001
-        hamiltonian, jumps = make_operators(
-            omega=0.0, gamma_relaxation=gamma, gamma_dephasing=0.0
-        )
-        final_state = evolve(
-            EXCITED_STATE, hamiltonian, jumps, dt=dt, steps=round(duration / dt)
-        )[-1][1]
+        hamiltonian, jumps = make_operators(omega=0.0, gamma_relaxation=gamma, gamma_dephasing=0.0)
+        final_state = evolve(EXCITED_STATE, hamiltonian, jumps, dt=dt, steps=round(duration / dt))[
+            -1
+        ][1]
         self.assertAlmostEqual(final_state[1][1].real, math.exp(-gamma * duration), places=9)
-        self.assertAlmostEqual(
-            final_state[0][0].real, 1.0 - math.exp(-gamma * duration), places=9
-        )
+        self.assertAlmostEqual(final_state[0][0].real, 1.0 - math.exp(-gamma * duration), places=9)
 
     def test_pure_dephasing_preserves_populations_and_damps_coherence(self) -> None:
         gamma = 0.6
         duration = 1.0
         dt = 0.001
-        hamiltonian, jumps = make_operators(
-            omega=0.0, gamma_relaxation=0.0, gamma_dephasing=gamma
-        )
-        final_state = evolve(
-            PLUS_STATE, hamiltonian, jumps, dt=dt, steps=round(duration / dt)
-        )[-1][1]
+        hamiltonian, jumps = make_operators(omega=0.0, gamma_relaxation=0.0, gamma_dephasing=gamma)
+        final_state = evolve(PLUS_STATE, hamiltonian, jumps, dt=dt, steps=round(duration / dt))[-1][
+            1
+        ]
         expected_coherence = 0.5 * math.exp(-gamma * duration)
         self.assertAlmostEqual(final_state[0][0].real, 0.5, places=10)
         self.assertAlmostEqual(final_state[1][1].real, 0.5, places=10)
@@ -59,9 +54,7 @@ class LindbladQubitTests(unittest.TestCase):
         self.assertTrue(is_density_matrix(final_state, tolerance=1e-9))
 
     def test_trace_hermiticity_and_positivity_across_mixed_evolution(self) -> None:
-        hamiltonian, jumps = make_operators(
-            omega=1.0, gamma_relaxation=0.7, gamma_dephasing=0.2
-        )
+        hamiltonian, jumps = make_operators(omega=1.0, gamma_relaxation=0.7, gamma_dephasing=0.2)
         trajectory = evolve(EXCITED_STATE, hamiltonian, jumps, dt=0.002, steps=1000)
         for _, state in trajectory:
             self.assertAlmostEqual(trace(state).real, 1.0, places=9)
